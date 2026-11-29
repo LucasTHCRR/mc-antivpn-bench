@@ -144,7 +144,7 @@ Fixed VPN, Tor, home and mobile joins on every platform; counts are platforms pa
 | rayzs.de | 0.0 | 0/390 | 0.0 % | 0/306 | 0.0 % | 696/696 | 199 ms | keyless |
 
 > Not counted: 32 Tor exits and 17 public proxies of the dataset that had left the Tor exit list or the proxy list by the start of a run shown here.  
-> Own: Connection Guard Intel is the benchmark author's project. Its VPN and Tor lists come from the same sources that label those addresses, so those numbers show coverage; its proxy list uses none of the proxy cohort's sources.  
+> Own: Connection Guard Intel is the benchmark author's project. Its VPN, Tor and proxy lists come from the same sources that label those addresses (proxies: monosans and proxifly, since 27 November 2026), so those numbers show coverage.  
 
 ---
 
