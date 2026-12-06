@@ -116,34 +116,36 @@ Fixed VPN, Tor, home and mobile joins on every platform; counts are platforms pa
 
 ## Detection services on their own
 
-*206 addresses* · Score = 100 × (share caught − 3 × share refused) − 5 per second of median time. Each service at its own quota; hosting alone is not a hit. Flag rates of all addresses; unanswered counts as not flagged.
+*827 addresses* · Score = 100 × (share caught − 3 × share refused) − 5 per second of median time. Each service at its own quota; hosting alone is not a hit. Flag rates of all addresses; unanswered counts as not flagged.
 
 | Service | Score | VPN, Tor, proxies caught | True flags | Home and mobile refused | False flags | Answered | Median time | Access |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Connection Guard Intel (own, see note) | **100.0** | **66/66** | **100.0 %** | **0/140** | **0.0 %** | 206/206 | **< 0.1 ms** | **local lists, no quota** |
-| ipapi.is | 99.8 | **66/66** | **100.0 %** | **0/140** | **0.0 %** | 206/206 | 40 ms | key |
-| zowi | 99.7 | **66/66** | **100.0 %** | **0/140** | **0.0 %** | 205/206 | 62 ms | keyless |
-| ProxyCheck | 99.5 | **66/66** | **100.0 %** | **0/140** | **0.0 %** | 206/206 | 93 ms | key |
-| PaperStream Intel | 98.6 | **66/66** | **100.0 %** | **0/140** | **0.0 %** | 206/206 | 286 ms | keyless |
-| IPQuery | 97.6 | 65/66 | 98.5 % | **0/140** | **0.0 %** | 206/206 | 167 ms | keyless |
-| Blackbox | 97.5 | **66/66** | **100.0 %** | 1/140 | 0.7 % | 206/206 | 81 ms | keyless |
-| ip-check.net (earlier run, 29 Nov) | 95.0 | 65/66 | 98.5 % | 1/140 | 0.7 % | 206/206 | 260 ms | keyless |
-| IPLocate | 90.7 | 60/66 | 90.9 % | **0/140** | **0.0 %** | 206/206 | 48 ms | key |
-| IP-API | 89.3 | 59/66 | 89.4 % | **0/140** | **0.0 %** | 206/206 | 27 ms | keyless |
-| marvinmc.dev | 87.9 | 59/66 | 89.4 % | **0/140** | **0.0 %** | 184/206 | 300 ms | keyless |
-| VPNAPI | 82.8 | 55/66 | 83.3 % | **0/140** | **0.0 %** | 206/206 | 97 ms | key |
-| IPHub | 81.8 | 55/66 | 83.3 % | **0/140** | **0.0 %** | 184/206 | 309 ms | key |
-| funkemunky (KauriVPN) (earlier run, 29 Nov) | 77.1 | 57/66 | 86.4 % | 4/140 | 2.9 % | 206/206 | 133 ms | keyless |
-| GetIPIntel | 59.5 | 41/66 | 62.1 % | 1/140 | 0.7 % | 126/206 | 102 ms | key |
-| iprisk.info | 15.9 | 11/66 | 16.7 % | 0/140 | 0.0 % | 184/206 | 151 ms | keyless |
-| IP2Location.io | 7.4 | 5/66 | 7.6 % | 0/140 | 0.0 % | 206/206 | 44 ms | keyless |
-| FreeIPAPI | 0.0 | 0/66 | 0.0 % | 0/140 | 0.0 % | 206/206 | 171 ms | keyless |
-| IPHunter | 0.0 | 0/66 | – | 0/140 | – | 0/206 | – | key |
-| Negativity | 0.0 | 0/66 | 0.0 % | 0/140 | 0.0 % | 184/206 | 583 ms | keyless |
-| rayzs.de | 0.0 | 0/66 | 0.0 % | 0/140 | 0.0 % | 206/206 | 238 ms | keyless |
+| ProxyCheck | **97.8** | **511/520** | **98.3 %** | **0/307** | **0.0 %** | 827/827 | 93 ms | key |
+| zowi | 96.8 | 505/520 | 97.1 % | **0/307** | **0.0 %** | 824/827 | 62 ms | keyless |
+| ipapi.is | 91.5 | 492/520 | 94.6 % | 3/307 | 1.0 % | 827/827 | 40 ms | key |
+| Blackbox | 89.5 | 503/520 | 96.7 % | 7/307 | 2.3 % | 827/827 | 81 ms | keyless |
+| IP-API | 89.5 | 466/520 | 89.6 % | **0/307** | **0.0 %** | 827/827 | **27 ms** | keyless |
+| VPNAPI | 88.3 | 467/520 | 89.8 % | 1/307 | 0.3 % | 827/827 | 97 ms | key |
+| IPQuery | 87.2 | 458/520 | 88.1 % | **0/307** | **0.0 %** | 827/827 | 167 ms | keyless |
+| ip-check.net (earlier run, 29 Nov) | 86.3 | 357/390 | 91.5 % | 4/306 | 1.3 % | 696/696 | 260 ms | keyless |
+| PaperStream Intel | 80.9 | 433/520 | 83.3 % | 1/307 | 0.3 % | 827/827 | 286 ms | keyless |
+| IPHub | 78.5 | 416/520 | 80.0 % | **0/307** | **0.0 %** | 727/827 | 309 ms | key |
+| IPLocate | 78.0 | 412/520 | 79.2 % | 1/307 | 0.3 % | 827/827 | 48 ms | key |
+| marvinmc.dev | 74.7 | 396/520 | 76.2 % | **0/307** | **0.0 %** | 727/827 | 300 ms | keyless |
+| funkemunky (KauriVPN) (earlier run, 29 Nov) | 71.7 | 313/390 | 80.3 % | 8/306 | 2.6 % | 696/696 | 133 ms | keyless |
+| GetIPIntel | 54.5 | 296/520 | 56.9 % | 2/307 | 0.7 % | 498/827 | 102 ms | key |
+| iprisk.info | 17.1 | 93/520 | 17.9 % | 0/307 | 0.0 % | 727/827 | 151 ms | keyless |
+| IP2Location.io | 15.5 | 82/520 | 15.8 % | 0/307 | 0.0 % | 827/827 | 44 ms | keyless |
+| FreeIPAPI | 2.8 | 19/520 | 3.7 % | 0/307 | 0.0 % | 827/827 | 171 ms | keyless |
+| IPHunter | 0.0 | 0/520 | – | 0/307 | – | 0/827 | – | key |
+| Negativity | 0.0 | 2/520 | 0.4 % | 0/307 | 0.0 % | 727/827 | 583 ms | keyless |
+| rayzs.de | 0.0 | 0/520 | 0.0 % | 0/307 | 0.0 % | 827/827 | 238 ms | keyless |
+| ***Not ranked · the benchmark author's own service*** | | | | | | | | |
+| Connection Guard Intel (see note) | not ranked | 520/520 | 100.0 % | 0/307 | 0.0 % | 827/827 | < 0.1 ms | local lists, no quota |
 
 > Not counted: 33 Tor exits and 21 public proxies of the dataset that had left the Tor exit list or the proxy list by the start of a run shown here.  
-> Own: Connection Guard Intel is the benchmark author's project. Its VPN, Tor and proxy lists come from the same sources that label those addresses (proxies: monosans and proxifly, since 27 November 2026), so those numbers show coverage.  
+> Earlier run: a service that was down in, or not part of, the newest run keeps its earlier result, counted on the addresses of that run.  
+> Own: Connection Guard Intel is the benchmark author's project and not ranked. Its VPN, Tor and proxy lists come from the same sources that label those addresses (proxies: monosans and proxifly, since 27 November 2026), so its numbers show coverage, not detection.  
 
 ---
 
