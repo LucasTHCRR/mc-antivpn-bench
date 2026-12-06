@@ -13,6 +13,7 @@ are `negative`, and hosting alone or missing flags are `unknown` (the chain asks
 Public: results/<run>/providers/ (subject ids only). Private: cache/private/runs/<run>/providers/raw.jsonl.
 """
 import concurrent.futures as cf
+import http.client
 import ipaddress
 import json
 import math
@@ -356,7 +357,66 @@ def query(service, item, key, fetch=None):
 UNAVAILABLE_AFTER = 10
 
 
+class KeepAlive:
+    """Keeps one connection per host open for a service's lookups, as a plugin's HTTP client does. Redirects and
+    errors behave as with urlopen: 3xx goes through urlopen, 4xx/5xx raise HTTPError, a dropped reused connection is
+    reopened once."""
+
+    def __init__(self, timeout=8):
+        self.timeout, self.conns = timeout, {}
+
+    def __call__(self, url, headers):
+        u = urllib.parse.urlsplit(url)
+        key = (u.scheme, u.netloc)
+        path = (u.path or '/') + ('?' + u.query if u.query else '')
+        for attempt in range(2):
+            fresh = key not in self.conns
+            if fresh:
+                cls = http.client.HTTPSConnection if u.scheme == 'https' else http.client.HTTPConnection
+                self.conns[key] = cls(u.netloc, timeout=self.timeout)
+            conn = self.conns[key]
+            try:
+                conn.request('GET', path, headers=headers)
+                resp = conn.getresponse()
+                body = resp.read()
+            except (http.client.RemoteDisconnected, BrokenPipeError, ConnectionResetError, http.client.CannotSendRequest):
+                conn.close()
+                del self.conns[key]
+                if fresh or attempt:
+                    raise
+                continue
+            except Exception:
+                conn.close()
+                self.conns.pop(key, None)
+                raise
+            if resp.will_close:
+                conn.close()
+                self.conns.pop(key, None)
+            if 300 <= resp.status < 400:
+                with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=self.timeout) as r:
+                    return r.status, r.read(65536)
+            if resp.status >= 400:
+                raise urllib.error.HTTPError(url, resp.status, resp.reason, resp.headers, None)
+            return resp.status, body[:65536]
+
+    def close(self):
+        for conn in self.conns.values():
+            conn.close()
+        self.conns.clear()
+
+
 def run_service(service, items, sleep=time.sleep, fetch=None):
+    own = fetch is None
+    if own:
+        fetch = KeepAlive()
+    try:
+        return _run_service(service, items, sleep, fetch)
+    finally:
+        if own:
+            fetch.close()
+
+
+def _run_service(service, items, sleep, fetch):
     key = service.key()
     out, raws, used, limited, streak, down = [], [], 0, 0, 0, 0
     daily = service.daily

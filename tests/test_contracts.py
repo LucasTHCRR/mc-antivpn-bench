@@ -1541,3 +1541,42 @@ class AccessNetworkEvidence(unittest.TestCase):
         self.assertEqual(n.check(3320, '203.0.113.12', {'home', 'ipv6-tunnel'})[0], 'tag ipv6-tunnel')
         self.assertEqual(n.check(3320, '203.0.113.13', {'home', 'vm', 'homelab'})[0], 'tag vm')
         self.assertIsNone(n.check(3320, '203.0.113.14', {'home', 'homelab'})[0])  # a home lab at home still counts
+
+
+class KeepAliveFetch(unittest.TestCase):
+    def test_reuses_one_connection_and_raises_on_429(self):
+        import http.server
+        import threading
+        import urllib.error
+        from bench.providers import KeepAlive
+        seen = []
+
+        class Handler(http.server.BaseHTTPRequestHandler):
+            protocol_version = 'HTTP/1.1'
+
+            def do_GET(self):
+                seen.append(self.client_address[1])
+                code = 429 if self.path == '/limited' else 200
+                body = b'{"ok":true}'
+                self.send_response(code)
+                self.send_header('Content-Length', str(len(body)))
+                self.end_headers()
+                self.wfile.write(body)
+
+            def log_message(self, *args):
+                pass
+
+        server = http.server.ThreadingHTTPServer(('127.0.0.1', 0), Handler)
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        base = f'http://127.0.0.1:{server.server_address[1]}'
+        fetch = KeepAlive()
+        try:
+            self.assertEqual(fetch(base + '/a', {}), (200, b'{"ok":true}'))
+            self.assertEqual(fetch(base + '/b', {}), (200, b'{"ok":true}'))
+            self.assertEqual(len(set(seen)), 1)
+            with self.assertRaises(urllib.error.HTTPError) as caught:
+                fetch(base + '/limited', {})
+            self.assertEqual(caught.exception.code, 429)
+        finally:
+            fetch.close()
+            server.shutdown()
