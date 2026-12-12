@@ -1,6 +1,6 @@
 # Anti-VPN plugins, measured.
 
-*Run · 6–10 December 2026*
+*Run · 6–11 December 2026*
 
 6 unmodified plugins on the same server, with the same players and the same simulated detection services.
 
@@ -13,20 +13,20 @@ The same numbers as the [overview graphic](overview-dark.png), redrawn after eac
 |   | Connection Guard v0.6.2 | FoxGate 1.2.0-pre12 | ProxyShield 3.1.0 | VPNGuard 1.2.0 | KauriVPN 1.10.1.1 |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | ***Should be blocked · higher is better*** | | | | | |
-| Commercial VPNs (260) | **260** | 257 | **260** | **260** | 239 |
-| Newly added VPN servers (49) | **49** | **49** | **49** | 44 | 43 |
+| Commercial VPNs (260) | **260** | 256 | **260** | **260** | 239 |
+| Newly added VPN servers (49) | **49** | **49** | **49** | 44 | 42 |
 | VPNs over IPv6 (40) | **40** | **40** | **40** | 35 | 16 |
-| Tor exits (80) | **80** | **80** | **80** | 78 | 78 |
-| Public proxies (100) | **100** | **100** | **100** | 83 | 71 |
-| **Blocked of 529** | **529** | 526 | **529** | 500 | 447 |
+| Tor exits (80) | **80** | **80** | **80** | 75 | 76 |
+| Public proxies (100) | **100** | **100** | **100** | 83 | 67 |
+| **Blocked of 529** | **529** | 525 | **529** | 497 | 440 |
 | ***Should get in · fewer refused is better*** | | | | | |
-| Home connections (148) | **0** | 1 | 1 | 1 | 4 |
+| Home connections (148) | **0** | **0** | 1 | 1 | 4 |
 | Home connections, IPv6 (60) | **0** | **0** | **0** | **0** | 3 |
-| Mobile networks (98) | **0** | 1 | **0** | 2 | 3 |
-| **Refused of 306** | **0** | 2 | 1 | 3 | 10 |
+| Mobile networks (98) | **0** | **0** | **0** | 2 | 3 |
+| **Refused of 306** | **0** | **0** | 1 | 3 | 10 |
 | ***Rates*** | | | | | |
-| True flags · bad addresses blocked | **100.0 %** | 99.4 % | **100.0 %** | 94.5 % | 84.5 % |
-| False flags · good players refused | **0.0 %** | 0.7 % | 0.3 % | 1.0 % | 3.3 % |
+| True flags · bad addresses blocked | **100.0 %** | 99.2 % | **100.0 %** | 94.0 % | 83.2 % |
+| False flags · good players refused | **0.0 %** | **0.0 %** | 0.3 % | 1.0 % | 3.3 % |
 | ***Not graded · blocking these is a policy choice*** | | | | | |
 | Not an access network (tunnel, hosting, campus) (2) | 0 blocked | 0 blocked | 0 blocked | 0 blocked | 0 blocked |
 
@@ -104,7 +104,7 @@ Fixed VPN, Tor, home and mobile joins on every platform; counts are platforms pa
 
 ---
 
-Method, raw data and every log: github.com/gerolndnr/mc-antivpn-bench · runs 47620511858, 47620513706, 47620515196, 47620516777, 48562962364, 48562967749, 48562973337, 48562978174, 48562982265 · commit 0379191  
+Method, raw data and every log: github.com/gerolndnr/mc-antivpn-bench · runs 47620511858, 47620513706, 47620515196, 47620516777, 48804681413, 48804684736, 48804689012, 48804694070, 48804698160 · commit 0379191  
 Bold marks the best value in each row. Results describe this setup and dataset, not every server.  
 Conflict of interest: maintained by the author of Connection Guard.  
 Other plugin authors can contest adapters and results (METHODOLOGY 10).  
