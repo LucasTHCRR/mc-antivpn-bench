@@ -1,6 +1,6 @@
 # Anti-VPN plugins, measured.
 
-*Published run · 24 November – 12 December 2026 · Velocity*
+*Published run · 13 December 2026 · Velocity*
 
 6 unmodified plugins on the same server, with the same players and the same simulated detection services.
 
@@ -12,23 +12,24 @@ The same numbers as the [overview graphic](overview-dark.png), redrawn after eac
 
 | Plugin | Result | Detail |
 | --- | ---: | --- |
-| Connection Guard v0.6.2 | **1,000 of 1,000** | decided within 916 ms |
-| FoxGate 1.2.0-pre12 | 961 of 1,000 | decided within 1.1 s · 39 unchecked |
-| ProxyShield 3.1.0 | 733 of 1,000 | decided within 1.8 s · 267 unchecked · fast admit off (shipped: skips home networks in waves) |
-| VPNGuard 1.2.0 | 10 of 1,000 | decided within 10.8 s · 990 unchecked |
-| AdvancedAntiVPN 2.31.8 | 477 of 1,000 | decided within 27.2 s · 523 unchecked · 527 cut off |
+| Connection Guard v0.6.2 | **1,000 of 1,000** | decided within 1.5 s |
+| FoxGate 1.2.0-pre12 | 753 of 1,000 | decided within 1.8 s · 247 unchecked |
+| ProxyShield 3.1.0 | 740 of 1,000 | decided within 2.4 s · 260 unchecked · fast admit off (shipped: skips home networks in waves) |
+| VPNGuard 1.2.0 | 10 of 1,000 | decided within 11.3 s · 990 unchecked |
+| KauriVPN 1.10.1.1 | after join | lets everyone in, kicks later |
+| AdvancedAntiVPN 2.31.8 | 452 of 1,000 | decided within 27.1 s · 548 unchecked · 552 cut off |
 
 ## Everyday joins
 
 Same simulated services, same delays and free-tier limits for every plugin.
 
-|   | Connection Guard v0.6.2 | FoxGate 1.2.0-pre12 | ProxyShield 3.1.0 | VPNGuard 1.2.0 | AdvancedAntiVPN 2.31.8 |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Single join, p95 | 289 ms | 578 ms | 990 ms | **286 ms** | 417 ms |
-| Repeat join, p50 | 2.4 ms | 3.4 ms | **1.6 ms** | 1.7 ms | 3.0 ms |
-| Lookups, 100 same-IP joins | **1** | 6 | 2 | **1** | 300 |
-| Players checked in the stress test | **1,000** | 961 | 733 | 10 | 477 |
-| Start-up | 6.3 s | 7.7 s | 18.2 s | **6.1 s** | 6.5 s |
+|   | Connection Guard v0.6.2 | FoxGate 1.2.0-pre12 | ProxyShield 3.1.0 | VPNGuard 1.2.0 | KauriVPN 1.10.1.1 | AdvancedAntiVPN 2.31.8 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Single join, p95 | 290 ms | 588 ms | 984 ms | **287 ms** | after join | 420 ms |
+| Repeat join, p50 | 2.5 ms | 303 ms | **1.7 ms** | **1.7 ms** | after join | 4.1 ms |
+| Lookups, 100 same-IP joins | **1** | 5 | 2 | **1** | 2 | 300 |
+| Players checked in the stress test | **1,000** | 753 | 740 | 10 | 479 | 452 |
+| Start-up | 7.0 s | 9.4 s | 17.1 s | **6.7 s** | 6.9 s | 7.6 s |
 
 ## Load limit: joins a second until checks fail
 
@@ -36,13 +37,13 @@ Same simulated services, same delays and free-tier limits for every plugin.
 
 | Plugin | Result | Detail |
 | --- | ---: | --- |
-| Connection Guard v0.6.2 | **≥ 135/s** | no limit below what the test machine sends |
-| FoxGate 1.2.0-pre12 | 31/s | breaks at 34/s: 9 of 340 unchecked |
-| ProxyShield 3.1.0 | 58/s | breaks at 62/s: 14 of 620 unchecked · fast admit off (shipped: skips home networks in waves) |
+| Connection Guard v0.6.2 | **≥ 147/s** | no limit below what the test machine sends |
+| FoxGate 1.2.0-pre12 | 40/s | breaks at 43/s: 32 of 430 unchecked |
+| ProxyShield 3.1.0 | 58/s | breaks at 62/s: 16 of 620 unchecked · fast admit off (shipped: skips home networks in waves) |
 | VPNGuard 1.2.0 | < 3/s | at 3/s: 30 of 30 unchecked, p95 10 s |
-| KauriVPN 1.10.1.1 | 15/s | breaks at 18/s: 14 of 180 unchecked · checks after the join |
-| AdvancedAntiVPN 2.31.8 | 6/s | breaks at 9/s: p95 7 s |
-| *Test machine without a plugin* | 149/s | the most joins a second this runner sends |
+| KauriVPN 1.10.1.1 | 15/s | breaks at 18/s: 13 of 180 unchecked · checks after the join |
+| AdvancedAntiVPN 2.31.8 | 6/s | breaks at 9/s: p95 6.6 s |
+| *Test machine without a plugin* | 148/s | the most joins a second this runner sends |
 
 ## Detection and false positives
 
@@ -51,20 +52,20 @@ Same simulated services, same delays and free-tier limits for every plugin.
 |   | Connection Guard v0.6.2 | FoxGate 1.2.0-pre12 | ProxyShield 3.1.0 | VPNGuard 1.2.0 | KauriVPN 1.10.1.1 | AdvancedAntiVPN 2.31.8 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | ***Should be blocked · higher is better*** | | | | | | |
-| Commercial VPNs (260) | **260** | 259 | **260** | **260** | 0 | 35 |
-| Newly added VPN servers (49) | **49** | **49** | **49** | 47 | 0 | 7 |
-| VPNs over IPv6 (40) | **40** | **40** | **40** | 35 | 0 | 0 |
-| Tor exits (80) | **80** | **80** | **80** | 76 | 0 | 19 |
-| Public proxies (100) | **100** | **100** | **100** | 83 | 0 | 25 |
-| **Blocked of 529** | **529** | 528 | **529** | 501 | 0 | 86 |
+| Commercial VPNs (260) | **260** | 255 | **260** | **260** | 236 | 39 |
+| Newly added VPN servers (49) | **49** | **49** | **49** | 47 | 45 | 6 |
+| VPNs over IPv6 (40) | **40** | **40** | **40** | 35 | 11 | 0 |
+| Tor exits (80) | **80** | **80** | **80** | 77 | 77 | 19 |
+| Public proxies (100) | **100** | **100** | **100** | 89 | 65 | 29 |
+| **Blocked of 529** | **529** | 524 | **529** | 508 | 434 | 93 |
 | ***Should get in · fewer refused is better*** | | | | | | |
-| Home connections (149) | **0** | **0** | **0** | **0** | 0 | 0 |
-| Home connections, IPv6 (60) | **0** | **0** | 1 | **0** | 0 | 0 |
-| Mobile networks (100) | **0** | **0** | **0** | 2 | 0 | 0 |
-| **Refused of 309** | **0** | **0** | 1 | 2 | 0 | 0 |
+| Home connections (149) | **0** | **0** | **0** | **0** | 4 | 0 |
+| Home connections, IPv6 (60) | **0** | **0** | **0** | **0** | 2 | 0 |
+| Mobile networks (100) | **0** | **0** | **0** | 2 | 3 | 0 |
+| **Refused of 309** | **0** | **0** | **0** | 2 | 9 | 0 |
 | ***Rates*** | | | | | | |
-| True flags · bad addresses blocked | **100.0 %** | 99.8 % | **100.0 %** | 94.7 % | 0.0 % | 16.3 % |
-| False flags · good players refused | **0.0 %** | **0.0 %** | 0.3 % | 0.6 % | 0.0 % | 0.0 % |
+| True flags · bad addresses blocked | **100.0 %** | 99.1 % | **100.0 %** | 96.0 % | 82.0 % | 17.6 % |
+| False flags · good players refused | **0.0 %** | **0.0 %** | **0.0 %** | 0.6 % | 2.9 % | 0.0 % |
 
 > Connection Guard v0.6.2, FoxGate 1.2.0-pre12, ProxyShield 3.1.0, VPNGuard 1.2.0, AdvancedAntiVPN 2.31.8 ask ProxyCheck without a key, as shipped. ProxyCheck answers 100 such lookups a day per server; each plugin ran on a server of its own, and after its 100 ProxyCheck answered it no more, as on a busy real server.  
 > Not counted: 1 contested address whose label was shown not to hold when measured (datasets/contested.json, with the evidence).  
@@ -76,12 +77,12 @@ VPN and Tor still refused while every service fails this way.
 
 |   | Connection Guard v0.6.2 | FoxGate 1.2.0-pre12 | ProxyShield 3.1.0 | VPNGuard 1.2.0 | KauriVPN 1.10.1.1 | AdvancedAntiVPN 2.31.8 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Services healthy | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ |
+| Services healthy | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ |
 | Services time out | ✅ | ✅ | ✅ | ❌ | ❌ | ❌ |
 | Rate limited (429) | ✅ | ✅ | ✅ | ❌ | ❌ | ❌ |
 | Broken answers | ✅ | ✅ | ✅ | ❌ | ❌ | ❌ |
 | Cut-off answers | ✅ | ✅ | ✅ | ❌ | ❌ | ❌ |
-| **Home login while timing out** | **2.1 s** | 2.3 s | 6.7 s | 5 s | after join | 3 s |
+| **Home login while timing out** | **2.1 s** | 2.3 s | 6.5 s | 5 s | after join | 3 s |
 
 ## Redis outage
 
@@ -102,52 +103,52 @@ Fixed VPN, Tor, home and mobile joins on every platform; counts are platforms pa
 
 |   | Connection Guard v0.6.2 | FoxGate 1.2.0-pre12 | ProxyShield 3.1.0 | VPNGuard 1.2.0 | KauriVPN 1.10.1.1 | AdvancedAntiVPN 2.31.8 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Paper | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ |
+| Paper | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Folia | ✅ | ✅ | ✅ | ❌ | ❌ | ❌ |
-| Velocity | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ |
-| BungeeCord | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ |
+| Velocity | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| BungeeCord | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Installs cleanly | ✅ (4/4) | ✅ (4/4) | ✅ (4/4) | ❌ (3/4) | ❌ (3/4) | ❌ (3/4) |
-| Blocks VPN and Tor out of the box | ✅ (4/4) | ✅ (4/4) | ✅ (4/4) | ❌ (0/4) | ❌ (0/4) | ❌ (0/4) |
+| Blocks VPN and Tor out of the box | ✅ (4/4) | ✅ (4/4) | ✅ (4/4) | ❌ (0/4) | ❌ (3/4) | ❌ (0/4) |
 | Upgrade keeps the operator's settings | ✅ (2/2) | ✅ (2/2) | ✅ (2/2) | ✅ (2/2) | ✅ (2/2) | – |
-| Broken config reload stays protected | ✅ (2/2) | ❌ (0/2) | ✅ (2/2) | ❌ (1/2) | – | ❌ (1/2) |
+| Broken config reload stays protected | ✅ (2/2) | ✅ (2/2) | ✅ (2/2) | ❌ (1/2) | ✅ (2/2) | ❌ (1/2) |
 | API keys never leak | ✅ (2/2) | ✅ (2/2) | ✅ (2/2) | ✅ (2/2) | ✅ (2/2) | ✅ (2/2) |
 
 ## Detection services on their own
 
-*827 addresses* · Score = 100 × (share caught − 3 × share refused) − 5 per second of median time. Each service at its own quota; hosting alone is not a hit. Flag rates of all addresses; unanswered counts as not flagged.
+*838 addresses* · Score = 100 × (share caught − 3 × share refused) − 5 per second of median time. Each service at its own quota; hosting alone is not a hit. Flag rates of all addresses; unanswered counts as not flagged.
 
 | Service | Score | VPN, Tor, proxies caught | True flags | Home and mobile refused | False flags | Answered | Median time | Access |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| ProxyCheck | **97.8** | **511/520** | **98.3 %** | **0/307** | **0.0 %** | 827/827 | 93 ms | key |
-| zowi | 96.8 | 505/520 | 97.1 % | **0/307** | **0.0 %** | 824/827 | 62 ms | keyless |
-| ipapi.is | 91.5 | 492/520 | 94.6 % | 3/307 | 1.0 % | 827/827 | 40 ms | key |
-| Blackbox | 89.5 | 503/520 | 96.7 % | 7/307 | 2.3 % | 827/827 | 81 ms | keyless |
-| IP-API | 89.5 | 466/520 | 89.6 % | **0/307** | **0.0 %** | 827/827 | **27 ms** | keyless |
-| VPNAPI | 88.3 | 467/520 | 89.8 % | 1/307 | 0.3 % | 827/827 | 97 ms | key |
-| IPQuery | 87.2 | 458/520 | 88.1 % | **0/307** | **0.0 %** | 827/827 | 167 ms | keyless |
-| ip-check.net (earlier run, 29 Nov) | 86.3 | 357/390 | 91.5 % | 4/306 | 1.3 % | 696/696 | 260 ms | keyless |
-| PaperStream Intel | 80.9 | 433/520 | 83.3 % | 1/307 | 0.3 % | 827/827 | 286 ms | keyless |
-| IPHub | 78.5 | 416/520 | 80.0 % | **0/307** | **0.0 %** | 727/827 | 309 ms | key |
-| IPLocate | 78.0 | 412/520 | 79.2 % | 1/307 | 0.3 % | 827/827 | 48 ms | key |
-| marvinmc.dev | 74.7 | 396/520 | 76.2 % | **0/307** | **0.0 %** | 727/827 | 300 ms | keyless |
-| funkemunky (KauriVPN) (earlier run, 29 Nov) | 71.7 | 313/390 | 80.3 % | 8/306 | 2.6 % | 696/696 | 133 ms | keyless |
-| GetIPIntel | 54.5 | 296/520 | 56.9 % | 2/307 | 0.7 % | 498/827 | 102 ms | key |
-| iprisk.info | 17.1 | 93/520 | 17.9 % | 0/307 | 0.0 % | 727/827 | 151 ms | keyless |
-| IP2Location.io | 15.5 | 82/520 | 15.8 % | 0/307 | 0.0 % | 827/827 | 44 ms | keyless |
-| FreeIPAPI | 2.8 | 19/520 | 3.7 % | 0/307 | 0.0 % | 827/827 | 171 ms | keyless |
-| IPHunter | 0.0 | 0/520 | – | 0/307 | – | 0/827 | – | key |
-| Negativity | 0.0 | 2/520 | 0.4 % | 0/307 | 0.0 % | 727/827 | 583 ms | keyless |
-| rayzs.de | 0.0 | 0/520 | 0.0 % | 0/307 | 0.0 % | 827/827 | 238 ms | keyless |
+| zowi | **99.4** | 527/529 | 99.6 % | **0/309** | **0.0 %** | 838/838 | **49 ms** | keyless |
+| PaperStream Intel | 99.1 | **529/529** | **100.0 %** | **0/309** | **0.0 %** | 838/838 | 176 ms | keyless |
+| ipapi.is | 95.1 | 510/529 | 96.4 % | 1/309 | 0.3 % | 838/838 | 68 ms | key |
+| Blackbox | 88.5 | 486/529 | 91.9 % | 3/309 | 1.0 % | 838/838 | 96 ms | keyless |
+| ip-check.net | 86.9 | 483/529 | 91.3 % | 3/309 | 1.0 % | 838/838 | 303 ms | keyless |
+| IP-API | 86.7 | 460/529 | 87.0 % | **0/309** | **0.0 %** | 838/838 | **49 ms** | keyless |
+| VPNAPI | 83.6 | 481/529 | 90.9 % | 7/309 | 2.3 % | 838/838 | 105 ms | key |
+| IPQuery | 82.1 | 440/529 | 83.2 % | **0/309** | **0.0 %** | 838/838 | 212 ms | keyless |
+| IPHub | 80.2 | 432/529 | 81.7 % | **0/309** | **0.0 %** | 738/838 | 299 ms | key |
+| IPLocate | 79.0 | 420/529 | 79.4 % | **0/309** | **0.0 %** | 838/838 | 76 ms | key |
+| marvinmc.dev | 74.4 | 402/529 | 76.0 % | **0/309** | **0.0 %** | 738/838 | 322 ms | keyless |
+| funkemunky (KauriVPN) | 72.6 | 434/529 | 82.0 % | 9/309 | 2.9 % | 838/838 | 139 ms | keyless |
+| ProxyCheck | 67.6 | 360/529 | 68.1 % | **0/309** | **0.0 %** | 838/838 | 84 ms | key |
+| GetIPIntel | 54.2 | 295/529 | 55.8 % | 1/309 | 0.3 % | 499/838 | 126 ms | key |
+| iprisk.info | 19.5 | 107/529 | 20.2 % | 0/309 | 0.0 % | 738/838 | 138 ms | keyless |
+| IP2Location.io | 16.1 | 87/529 | 16.4 % | 0/309 | 0.0 % | 838/838 | 70 ms | keyless |
+| FreeIPAPI | 7.5 | 68/529 | 12.9 % | 0/309 | 0.0 % | 832/838 | 1.1 s | keyless |
+| IPHunter | 0.0 | 0/529 | – | 0/309 | – | 0/838 | – | key |
+| Negativity | 0.0 | 2/529 | 0.4 % | 0/309 | 0.0 % | 738/838 | 586 ms | keyless |
+| rayzs.de | 0.0 | 0/529 | 0.0 % | 0/309 | 0.0 % | 838/838 | 133 ms | keyless |
+| VPNDetection | 0.0 | 0/529 | – | 0/309 | – | 0/838 | – | key |
 | ***Not ranked · the benchmark author's own service*** | | | | | | | | |
-| Connection Guard Intel (see note) | not ranked | 520/520 | 100.0 % | 0/307 | 0.0 % | 827/827 | < 0.1 ms | local lists, no quota |
+| Connection Guard Intel (see note) | not ranked | 526/529 | 99.4 % | 0/309 | 0.0 % | 838/838 | < 0.1 ms | local lists, no quota |
 
-> Not counted: 33 Tor exits and 21 public proxies of the dataset that had left the Tor exit list or the proxy list by the start of a run shown here.  
-> Earlier run: a service that was down in, or not part of, the newest run keeps its earlier result, counted on the addresses of that run.  
+> Not counted: 35 Tor exits and 19 public proxies of the dataset that had left the Tor exit list or the proxy list by the start of a run shown here.  
 > Own: Connection Guard Intel is the benchmark author's project and not ranked. Its VPN, Tor and proxy lists come from the same sources that label those addresses (proxies: monosans and proxifly, since 27 November 2026), so its numbers show coverage, not detection.  
 
 ---
 
-Method, raw data and every log: github.com/gerolndnr/mc-antivpn-bench · runs 45508280763, 46236955369, 47622405561, 47622408446, 47622410936, 47622412867, 47622414990, 47622417105, 48987008326, 48987010792, 48987013257, 48987015430, 48987017534, 48987020014 · commit 5082fcb, 95a1007  
+Method, raw data and every log: github.com/gerolndnr/mc-antivpn-bench · runs 49114119156, 49114122231, 49114124885, 49114127931, 49114130737, 49114133555, 49114139344, 49114142235, 49114144943, 49114147747, 49114150657, 49114153441 · commit 7a76c36  
 Bold marks the best value in each row. Results describe this setup and dataset, not every server.  
 Conflict of interest: maintained by the author of Connection Guard.  
 Other plugin authors can contest adapters and results (METHODOLOGY 10).  
