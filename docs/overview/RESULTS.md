@@ -1,6 +1,6 @@
 # Anti-VPN plugins, measured.
 
-*Published run · 13 December 2026 · Velocity*
+*Published run · 13–14 December 2026 · Velocity*
 
 6 unmodified plugins on the same server, with the same players and the same simulated detection services.
 
@@ -47,25 +47,27 @@ Same simulated services, same delays and free-tier limits for every plugin.
 
 ## Detection and false positives
 
-838 real addresses, as shipped, no API keys. Each number: addresses blocked.
+846 real addresses, as shipped, no API keys. Each number: addresses blocked.
 
 |   | Connection Guard v0.6.2 | FoxGate 1.2.0-pre12 | ProxyShield 3.1.0 | VPNGuard 1.2.0 | KauriVPN 1.10.1.1 | AdvancedAntiVPN 2.31.8 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | ***Should be blocked · higher is better*** | | | | | | |
-| Commercial VPNs (260) | **260** | 255 | **260** | **260** | 236 | 39 |
-| Newly added VPN servers (49) | **49** | **49** | **49** | 47 | 45 | 6 |
-| VPNs over IPv6 (40) | **40** | **40** | **40** | 35 | 11 | 0 |
-| Tor exits (80) | **80** | **80** | **80** | 77 | 77 | 19 |
-| Public proxies (100) | **100** | **100** | **100** | 89 | 65 | 29 |
-| **Blocked of 529** | **529** | 524 | **529** | 508 | 434 | 93 |
+| Commercial VPNs (260) | **260** | 257 | **260** | **260** | 239 | 40 |
+| Newly added VPN servers (57) | **57** | **57** | **57** | 49 | 49 | 10 |
+| VPNs over IPv6 (40) | **40** | **40** | **40** | 34 | 11 | 0 |
+| Tor exits (80) | **80** | **80** | **80** | 77 | 76 | 19 |
+| Public proxies (100) | **100** | **100** | **100** | 77 | 57 | 19 |
+| **Blocked of 537** | **537** | 534 | **537** | 497 | 432 | 88 |
 | ***Should get in · fewer refused is better*** | | | | | | |
-| Home connections (149) | **0** | **0** | **0** | **0** | 4 | 0 |
-| Home connections, IPv6 (60) | **0** | **0** | **0** | **0** | 2 | 0 |
-| Mobile networks (100) | **0** | **0** | **0** | 2 | 3 | 0 |
-| **Refused of 309** | **0** | **0** | **0** | 2 | 9 | 0 |
+| Home connections (148) | **0** | 2 | 2 | 5 | 7 | 0 |
+| Home connections, IPv6 (60) | **0** | **0** | **0** | **0** | **0** | 0 |
+| Mobile networks (100) | **0** | 1 | **0** | 1 | 3 | 0 |
+| **Refused of 308** | **0** | 3 | 2 | 6 | 10 | 0 |
 | ***Rates*** | | | | | | |
-| True flags · bad addresses blocked | **100.0 %** | 99.1 % | **100.0 %** | 96.0 % | 82.0 % | 17.6 % |
-| False flags · good players refused | **0.0 %** | **0.0 %** | **0.0 %** | 0.6 % | 2.9 % | 0.0 % |
+| True flags · bad addresses blocked | **100.0 %** | 99.4 % | **100.0 %** | 92.6 % | 80.4 % | 16.4 % |
+| False flags · good players refused | **0.0 %** | 1.0 % | 0.6 % | 1.9 % | 3.2 % | 0.0 % |
+| ***Not graded · blocking these is a policy choice*** | | | | | | |
+| Not an access network (tunnel, hosting, campus) (1) | 0 blocked | 0 blocked | 0 blocked | 0 blocked | 0 blocked | 0 blocked |
 
 > Connection Guard v0.6.2, FoxGate 1.2.0-pre12, ProxyShield 3.1.0, VPNGuard 1.2.0, AdvancedAntiVPN 2.31.8 ask ProxyCheck without a key, as shipped. ProxyCheck answers 100 such lookups a day per server; each plugin ran on a server of its own, and after its 100 ProxyCheck answered it no more, as on a busy real server.  
 > Not counted: 1 contested address whose label was shown not to hold when measured (datasets/contested.json, with the evidence).  
@@ -148,7 +150,7 @@ Fixed VPN, Tor, home and mobile joins on every platform; counts are platforms pa
 
 ---
 
-Method, raw data and every log: github.com/gerolndnr/mc-antivpn-bench · runs 49114119156, 49114122231, 49114124885, 49114127931, 49114130737, 49114133555, 49114139344, 49114142235, 49114144943, 49114147747, 49114150657, 49114153441 · commit 7a76c36  
+Method, raw data and every log: github.com/gerolndnr/mc-antivpn-bench · runs 49114139344, 49114142235, 49114144943, 49114147747, 49114150657, 49114153441, 49304543432, 49304549277, 49304554482, 49304558915, 49304565006, 49304571812 · commit 7a76c36  
 Bold marks the best value in each row. Results describe this setup and dataset, not every server.  
 Conflict of interest: maintained by the author of Connection Guard.  
 Other plugin authors can contest adapters and results (METHODOLOGY 10).  
