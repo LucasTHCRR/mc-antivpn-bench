@@ -1,6 +1,6 @@
 # Anti-VPN plugins, measured.
 
-*Run · 13–17 December 2026*
+*Run · 13–18 December 2026*
 
 6 unmodified plugins on the same server, with the same players and the same simulated detection services.
 
@@ -13,19 +13,19 @@ The same numbers as the [overview graphic](overview-dark.png), redrawn after eac
 |   | Connection Guard v0.6.2 | FoxGate 1.2.0-pre12 | ProxyShield 3.1.0 | VPNGuard 1.2.0 | KauriVPN 1.10.1.1 |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | ***Should be blocked · higher is better*** | | | | | |
-| Commercial VPNs (260) | **260** | 257 | **260** | **260** | 237 |
-| Newly added VPN servers (57) | **57** | **57** | **57** | 52 | 51 |
+| Commercial VPNs (260) | **260** | 256 | **260** | **260** | 237 |
+| Newly added VPN servers (57) | **57** | 56 | **57** | 52 | 51 |
 | VPNs over IPv6 (40) | **40** | 39 | **40** | 33 | 15 |
-| Tor exits (80) | **80** | **80** | **80** | 75 | 75 |
-| Public proxies (100) | 99 | **100** | 99 | 80 | 68 |
-| **Blocked of 537** | **536** | 533 | **536** | 500 | 446 |
+| Tor exits (80) | **80** | **80** | **80** | 76 | 76 |
+| Public proxies (100) | **100** | **100** | **100** | 85 | 70 |
+| **Blocked of 537** | **537** | 531 | **537** | 506 | 449 |
 | ***Should get in · fewer refused is better*** | | | | | |
 | Home connections (148) | **0** | 1 | 2 | 4 | 6 |
 | Home connections, IPv6 (60) | **0** | **0** | **0** | **0** | **0** |
 | Mobile networks (100) | **0** | **0** | **0** | 2 | 4 |
 | **Refused of 308** | **0** | 1 | 2 | 6 | 10 |
 | ***Rates*** | | | | | |
-| True flags · bad addresses blocked | **99.8 %** | 99.3 % | **99.8 %** | 93.1 % | 83.1 % |
+| True flags · bad addresses blocked | **100.0 %** | 98.9 % | **100.0 %** | 94.2 % | 83.6 % |
 | False flags · good players refused | **0.0 %** | 0.3 % | 0.6 % | 1.9 % | 3.2 % |
 | ***Not graded · blocking these is a policy choice*** | | | | | |
 | Not an access network (tunnel, hosting, campus) (1) | 0 blocked | 0 blocked | 0 blocked | 0 blocked | 0 blocked |
@@ -104,7 +104,7 @@ Fixed VPN, Tor, home and mobile joins on every platform; counts are platforms pa
 
 ---
 
-Method, raw data and every log: github.com/gerolndnr/mc-antivpn-bench · runs 49112244357, 49112246485, 49112248609, 49112250541, 49984075325, 49984077962, 49984080659, 49984083326, 49984085750 · commit 84a0f2b  
+Method, raw data and every log: github.com/gerolndnr/mc-antivpn-bench · runs 49112244357, 49112246485, 49112248609, 49112250541, 50228049093, 50228051756, 50228054291, 50228056614, 50228059127 · commit 84a0f2b  
 Bold marks the best value in each row. Results describe this setup and dataset, not every server.  
 Conflict of interest: maintained by the author of Connection Guard.  
 Other plugin authors can contest adapters and results (METHODOLOGY 10).  
