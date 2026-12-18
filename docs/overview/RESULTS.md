@@ -1,6 +1,6 @@
 # Anti-VPN plugins, measured.
 
-*Published run · 13–17 December 2026 · Velocity*
+*Published run · 13–18 December 2026 · Velocity*
 
 6 unmodified plugins on the same server, with the same players and the same simulated detection services.
 
@@ -47,25 +47,25 @@ Same simulated services, same delays and free-tier limits for every plugin.
 
 ## Detection and false positives
 
-700 real addresses, as shipped, no API keys. Each number: addresses blocked.
+846 real addresses, as shipped, no API keys. Each number: addresses blocked.
 
 |   | Connection Guard v0.7.0 | FoxGate 1.2.0-pre12 | ProxyShield 3.1.0 | VPNGuard 1.2.0 | KauriVPN 1.10.1.1 | AdvancedAntiVPN 2.31.8 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | ***Should be blocked · higher is better*** | | | | | | |
-| Commercial VPNs (260) | **260** | 193 | **260** | **260** | 239 | 36 |
-| Newly added VPN servers (57) | **57** | 55 | **57** | 49 | 49 | 10 |
-| VPNs over IPv6 (40) | **40** | 35 | **40** | 34 | 11 | 0 |
-| Tor exits (27) | **27** | **27** | **27** | **27** | **27** | 7 |
-| Public proxies (7) | **7** | **7** | **7** | **7** | 6 | 3 |
-| **Blocked of 391** | **391** | 317 | **391** | 377 | 332 | 56 |
+| Commercial VPNs (260) | **260** | 257 | **260** | **260** | 239 | 36 |
+| Newly added VPN servers (57) | **57** | **57** | **57** | 49 | 49 | 10 |
+| VPNs over IPv6 (40) | **40** | **40** | **40** | 34 | 11 | 0 |
+| Tor exits (80) | **80** | **80** | **80** | 76 | 76 | 26 |
+| Public proxies (100) | 99 | **100** | **100** | 85 | 70 | 21 |
+| **Blocked of 537** | 536 | 534 | **537** | 504 | 445 | 93 |
 | ***Should get in · fewer refused is better*** | | | | | | |
-| Home connections (148) | **0** | **0** | 2 | 5 | 7 | 0 |
+| Home connections (148) | **0** | 3 | 2 | 5 | 7 | 0 |
 | Home connections, IPv6 (60) | **0** | **0** | **0** | **0** | **0** | 0 |
 | Mobile networks (100) | **0** | **0** | **0** | 1 | 3 | 0 |
-| **Refused of 308** | **0** | **0** | 2 | 6 | 10 | 0 |
+| **Refused of 308** | **0** | 3 | 2 | 6 | 10 | 0 |
 | ***Rates*** | | | | | | |
-| True flags · bad addresses blocked | **100.0 %** | 81.1 % | **100.0 %** | 96.4 % | 84.9 % | 14.3 % |
-| False flags · good players refused | **0.0 %** | **0.0 %** | 0.6 % | 1.9 % | 3.2 % | 0.0 % |
+| True flags · bad addresses blocked | 99.8 % | 99.4 % | **100.0 %** | 93.9 % | 82.9 % | 17.3 % |
+| False flags · good players refused | **0.0 %** | 1.0 % | 0.6 % | 1.9 % | 3.2 % | 0.0 % |
 | ***Not graded · blocking these is a policy choice*** | | | | | | |
 | Not an access network (tunnel, hosting, campus) (1) | 0 blocked | 0 blocked | 0 blocked | 0 blocked | 0 blocked | 0 blocked |
 
@@ -150,7 +150,7 @@ Fixed VPN, Tor, home and mobile joins on every platform; counts are platforms pa
 
 ---
 
-Method, raw data and every log: github.com/gerolndnr/mc-antivpn-bench · runs 49114139344, 49114142235, 49114144943, 49114147747, 49114150657, 49114153441, 49788388137, 49985707894, 49985713647, 49985716482, 49985719319, 49985722072 · commit 7a76c36  
+Method, raw data and every log: github.com/gerolndnr/mc-antivpn-bench · runs 49114139344, 49114142235, 49114144943, 49114147747, 49114150657, 49114153441, 50229871043, 50229873959, 50229877093, 50229880309, 50229882979, 50229885633 · commit 7a76c36  
 Bold marks the best value in each row. Results describe this setup and dataset, not every server.  
 Conflict of interest: maintained by the author of Connection Guard.  
 Other plugin authors can contest adapters and results (METHODOLOGY 10).  
